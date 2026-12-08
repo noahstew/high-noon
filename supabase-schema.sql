@@ -57,35 +57,8 @@ CREATE POLICY "Enable read access for all users" ON links
 CREATE POLICY "Enable read access for all users" ON gallery
   FOR SELECT USING (true);
 
--- Create policies for insert/update/delete
--- Since authentication is handled at the application level,
--- we allow all operations (your app's admin routes control access)
-CREATE POLICY "Enable insert for all users" ON blog_post
-  FOR INSERT WITH CHECK (true);
-
-CREATE POLICY "Enable update for all users" ON blog_post
-  FOR UPDATE USING (true);
-
-CREATE POLICY "Enable delete for all users" ON blog_post
-  FOR DELETE USING (true);
-
-CREATE POLICY "Enable insert for all users" ON links
-  FOR INSERT WITH CHECK (true);
-
-CREATE POLICY "Enable update for all users" ON links
-  FOR UPDATE USING (true);
-
-CREATE POLICY "Enable delete for all users" ON links
-  FOR DELETE USING (true);
-
-CREATE POLICY "Enable insert for all users" ON gallery
-  FOR INSERT WITH CHECK (true);
-
-CREATE POLICY "Enable update for all users" ON gallery
-  FOR UPDATE USING (true);
-
-CREATE POLICY "Enable delete for all users" ON gallery
-  FOR DELETE USING (true);
+-- No public write policies: writes go through authenticated server routes
+-- that use the service role key, which bypasses RLS.
 
 -- Create storage buckets (run these in the Supabase dashboard or via API)
 -- INSERT INTO storage.buckets (id, name, public) VALUES ('blog-images', 'blog-images', true);
@@ -96,10 +69,3 @@ CREATE POLICY "Enable delete for all users" ON gallery
 -- ON CONFLICT (id) DO NOTHING;
 -- INSERT INTO storage.buckets (id, name, public) VALUES ('gallery-images', 'gallery-images', true);
 -- INSERT INTO storage.buckets (id, name, public) VALUES ('link-images', 'link-images', true);
-
--- Permit the app's anon-key upload request to insert PDFs into this bucket.
--- The blog-pdfs bucket must exist before running this policy.
-DROP POLICY IF EXISTS "Allow PDF uploads to blog-pdfs" ON storage.objects;
-CREATE POLICY "Allow PDF uploads to blog-pdfs" ON storage.objects
-  FOR INSERT TO anon
-  WITH CHECK (bucket_id = 'blog-pdfs');

@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { hasValidAdminSession } from '@/lib/admin-session';
+import { createSupabaseAdminClient } from '@/lib/supabase-admin';
 
 // GET all blog posts
 export async function GET() {
@@ -29,7 +31,15 @@ export async function GET() {
 
 // POST - Create new blog post
 export async function POST(request: NextRequest) {
+  if (!hasValidAdminSession(request)) {
+    return NextResponse.json(
+      { error: 'Admin authentication required' },
+      { status: 401 }
+    );
+  }
+
   try {
+    const supabase = createSupabaseAdminClient();
     const body = await request.json();
     const {
       title,

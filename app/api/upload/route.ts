@@ -1,8 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { hasValidAdminSession } from '@/lib/admin-session';
+import { createSupabaseAdminClient } from '@/lib/supabase-admin';
+
+const UPLOAD_BUCKETS = new Set([
+  'blog-images',
+  'blog-pdfs',
+  'gallery-images',
+  'link-images',
+]);
 
 export async function POST(request: NextRequest) {
+  if (!hasValidAdminSession(request)) {
+    return NextResponse.json(
+      { error: 'Admin authentication required' },
+      { status: 401 }
+    );
+  }
+
   try {
+    const supabase = createSupabaseAdminClient();
     const formData = await request.formData();
     const file = formData.get('file') as File;
     const bucket = formData.get('bucket') as string;
@@ -16,6 +32,10 @@ export async function POST(request: NextRequest) {
         { error: 'No bucket specified' },
         { status: 400 }
       );
+    }
+
+    if (!UPLOAD_BUCKETS.has(bucket)) {
+      return NextResponse.json({ error: 'Invalid bucket' }, { status: 400 });
     }
 
     if (bucket === 'blog-pdfs') {

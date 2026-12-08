@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { NextRequest } from 'next/server';
 
 export const ADMIN_SESSION_COOKIE = 'admin_session';
-export const ADMIN_SESSION_COOKIE_PATH = '/api/admin/storage';
+export const ADMIN_SESSION_COOKIE_PATH = '/api';
 const SESSION_LIFETIME_SECONDS = 8 * 60 * 60;
 
 function createSignature(timestamp: string, secret: string) {
