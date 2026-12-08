@@ -111,8 +111,8 @@ export default function AdminPage() {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <button
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* <button
             onClick={() => navigateTo('links')}
             className="bg-primary text-white p-8 rounded-lg hover:bg-dark transition-all shadow-md hover:shadow-xl transform hover:scale-105 border-2 border-accent cursor-pointer"
           >
@@ -121,7 +121,7 @@ export default function AdminPage() {
             <div className="text-sm text-secondary mt-2">
               Manage these links
             </div>
-          </button>
+          </button> */}
 
           <button
             onClick={() => navigateTo('blog')}
